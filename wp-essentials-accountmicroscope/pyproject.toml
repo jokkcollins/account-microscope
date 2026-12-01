@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "account-microscope"
+version = "0.1.0"
+description = "Reusable Solana account inspection tools powered by Whirlpool Essentials"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "anchorpy==0.20.1",
+    "python-dotenv>=1.0,<2",
+    "rich>=13.7,<15",
+    "solana==0.35.1",
+    "solders==0.21.0",
+    "whirlpool-essentials==0.1.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+account-microscope = "account_microscope.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/account_microscope"]
+
+[tool.pytest.ini_options]
+addopts = "-p no:pytest_anchorpy"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["src"]
