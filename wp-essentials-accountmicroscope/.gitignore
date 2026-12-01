@@ -1,0 +1,9 @@
+/node_modules/
+.DS_Store
+yarn-error.log
+package-lock.json
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
